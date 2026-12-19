@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Staff: Reservations</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'" />
+    <link rel="stylesheet" href="style.css?v=1" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Reservations</h1>
+
+      <section id="login-section" aria-labelledby="login-title">
+        <h2 id="login-title">Staff sign in</h2>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="button button-primary wide">Sign in</button>
+        </form>
+      </section>
+
+      <section id="list-section" aria-labelledby="list-title" hidden>
+        <h2 id="list-title">Bookings for the day</h2>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" />
+        </div>
+        <p><button type="button" id="refresh" class="button">Refresh</button> <button type="button" id="sign-out" class="button">Sign out</button></p>
+        <ul id="bookings" class="list"></ul>
+        <h2>Wait list</h2>
+        <ul id="waitlist" class="list"></ul>
+      </section>
+
+      <p id="message" class="result" role="status"></p>
+    </main>
+    <script src="config.js?v=1"></script>
+    <script src="common.js?v=1"></script>
+    <script src="admin.js?v=1"></script>
+  </body>
+</html>

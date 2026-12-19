@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a Pickleball Court</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'" />
+    <link rel="stylesheet" href="style.css?v=1" />
+  </head>
+  <body>
+    <a class="skip-link" href="#book-title">Skip to booking</a>
+    <main class="app">
+      <h1>Book a Pickleball Court</h1>
+      <p id="page-error" class="error" role="alert"></p>
+
+      <section aria-labelledby="book-title">
+        <h2 id="book-title">Choose your schedule</h2>
+        <form id="book-form" novalidate>
+          <div class="field">
+            <label for="hub">Hub</label>
+            <select id="hub"></select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="court">Court</label>
+            <select id="court"></select>
+          </div>
+          <div class="field">
+            <label for="hours">How long?</label>
+            <select id="hours">
+              <option value="1">1 hour</option>
+              <option value="2">2 hours</option>
+            </select>
+          </div>
+          <fieldset>
+            <legend>Start time</legend>
+            <div id="slots" class="slots"></div>
+          </fieldset>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" type="text" autocomplete="name" maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" type="tel" autocomplete="tel" placeholder="09XXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="muted">(optional)</span></label>
+            <input id="email" type="email" autocomplete="email" maxlength="150" />
+          </div>
+          <div class="field">
+            <label for="group">Number of players</label>
+            <input id="group" type="number" min="1" max="20" value="4" inputmode="numeric" />
+          </div>
+          <p class="muted">We use your details only for your booking. Pay at the hub.</p>
+          <p id="full-note" class="result" role="status" hidden>No vacant court at that time. You can join the wait list, or try another court.</p>
+          <p id="book-error" class="error" role="alert"></p>
+          <button type="submit" id="book-button" class="button button-primary wide">Book</button>
+        </form>
+        <p id="book-result" class="result" role="status"></p>
+      </section>
+
+      <section aria-labelledby="cancel-title">
+        <h2 id="cancel-title">Cancel a booking</h2>
+        <form id="cancel-form" novalidate>
+          <div class="field">
+            <label for="code">Booking code</label>
+            <input id="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="WEB-XXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="cancel-phone">Mobile number you used</label>
+            <input id="cancel-phone" type="tel" autocomplete="tel" />
+          </div>
+          <button type="submit" class="button button-danger wide">Cancel my booking</button>
+        </form>
+        <p id="cancel-result" class="result" role="status"></p>
+      </section>
+    </main>
+    <script src="config.js?v=1"></script>
+    <script src="common.js?v=1"></script>
+    <script src="booking.js?v=1"></script>
+  </body>
+</html>
