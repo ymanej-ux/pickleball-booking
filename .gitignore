@@ -1,2 +1,7 @@
 # The client's database export stays on this computer only
 pickleball_club_db.sql
+
+# Sync: the staff password, logs and lock file stay on the hub PC
+sync/config.php
+sync/sync.log
+sync/sync.lock
