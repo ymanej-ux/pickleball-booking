@@ -4,41 +4,63 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Book a Pickleball Court</title>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'" />
-    <link rel="stylesheet" href="style.css?v=1" />
+    <meta name="description" content="Book a pickleball court online. Cancel anytime, or join the wait list." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <a class="skip-link" href="#book-title">Skip to booking</a>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <img src="icons/favicon.svg" alt="" width="56" height="56" />
+        <h1>Book your court</h1>
+        <p>Pick a time in less than a minute. Pay at the hub.</p>
+        <button type="button" id="install" class="button button-light" hidden>Install the app</button>
+      </div>
+    </header>
+
     <main class="app">
-      <h1>Book a Pickleball Court</h1>
       <p id="page-error" class="error" role="alert"></p>
 
-      <section aria-labelledby="book-title">
-        <h2 id="book-title">Choose your schedule</h2>
-        <form id="book-form" novalidate>
+      <form id="book-form" novalidate>
+        <section class="card" aria-labelledby="book-title">
+          <h2 id="book-title"><span class="step">1</span> Court and date</h2>
           <div class="field">
             <label for="hub">Hub</label>
             <select id="hub"></select>
           </div>
           <div class="field">
-            <label for="date">Date</label>
-            <input id="date" type="date" />
-          </div>
-          <div class="field">
             <label for="court">Court</label>
             <select id="court"></select>
           </div>
-          <div class="field">
-            <label for="hours">How long?</label>
-            <select id="hours">
-              <option value="1">1 hour</option>
-              <option value="2">2 hours</option>
-            </select>
+          <div class="pair">
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" type="date" />
+            </div>
+            <div class="field">
+              <label for="hours">How long?</label>
+              <select id="hours">
+                <option value="1">1 hour</option>
+                <option value="2">2 hours</option>
+              </select>
+            </div>
           </div>
-          <fieldset>
-            <legend>Start time</legend>
-            <div id="slots" class="slots"></div>
-          </fieldset>
+        </section>
+
+        <section class="card" aria-labelledby="time-title">
+          <h2 id="time-title"><span class="step">2</span> Start time</h2>
+          <div id="slots" class="slots" role="radiogroup" aria-labelledby="time-title"></div>
+          <p id="full-note" class="notice" role="status" hidden>No vacant court at that time. You can join the wait list, or try another court.</p>
+        </section>
+
+        <section class="card" aria-labelledby="you-title">
+          <h2 id="you-title"><span class="step">3</span> Your details</h2>
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" type="text" autocomplete="name" maxlength="60" />
@@ -55,16 +77,16 @@
             <label for="group">Number of players</label>
             <input id="group" type="number" min="1" max="20" value="4" inputmode="numeric" />
           </div>
-          <p class="muted">We use your details only for your booking. Pay at the hub.</p>
-          <p id="full-note" class="result" role="status" hidden>No vacant court at that time. You can join the wait list, or try another court.</p>
+          <p id="summary" class="summary" aria-live="polite">Choose a start time.</p>
           <p id="book-error" class="error" role="alert"></p>
           <button type="submit" id="book-button" class="button button-primary wide">Book</button>
-        </form>
-        <p id="book-result" class="result" role="status"></p>
-      </section>
+          <p id="book-result" class="result" role="status"></p>
+          <p class="muted small">We use your details only for your booking.</p>
+        </section>
+      </form>
 
-      <section aria-labelledby="cancel-title">
-        <h2 id="cancel-title">Cancel a booking</h2>
+      <details class="card">
+        <summary>Cancel a booking</summary>
         <form id="cancel-form" novalidate>
           <div class="field">
             <label for="code">Booking code</label>
@@ -77,10 +99,11 @@
           <button type="submit" class="button button-danger wide">Cancel my booking</button>
         </form>
         <p id="cancel-result" class="result" role="status"></p>
-      </section>
+      </details>
     </main>
     <script src="config.js?v=1"></script>
     <script src="common.js?v=1"></script>
-    <script src="booking.js?v=1"></script>
+    <script src="booking.js?v=2"></script>
+    <script src="pwa.js?v=1"></script>
   </body>
 </html>

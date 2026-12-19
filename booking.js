@@ -71,6 +71,22 @@ function showMode() {
   const full = !!slot && slot.dataset.full === "yes";
   $("book-button").textContent = full ? "Join the wait list" : "Book";
   $("full-note").hidden = !full;
+  showSummary(slot, full);
+}
+
+// One line that repeats the choice and the price, before the customer presses the button
+function showSummary(slot, full) {
+  const court = courts.find((c) => String(c.id) === $("court").value);
+  if (!slot || !court) {
+    $("summary").textContent = "Choose a start time.";
+    return;
+  }
+  const start = Number(slot.value);
+  const hours = Number($("hours").value);
+  const day = new Date($("date").value + "T00:00").toLocaleDateString("en-PH", { weekday: "short", month: "short", day: "numeric" });
+  $("summary").textContent =
+    court.court_name + " · " + day + " · " + rangeLabel(start, start + hours) +
+    (full ? " · wait list" : " · ₱" + Number(court.hourly_rate) * hours + " at the hub");
 }
 $("slots").addEventListener("change", showMode);
 
