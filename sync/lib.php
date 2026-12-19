@@ -34,6 +34,47 @@ function apply_booking(PDO $pdo, array $cloud, bool $dryRun = false): array
     }
 }
 
+/**
+ * Every time a court is busy at the hub, from today on: court number and time only.
+ * Online bookings are left out because the cloud already has them.
+ */
+function local_busy(PDO $pdo, DateTimeImmutable $now): array
+{
+    $today = $now->format('Y-m-d');
+
+    // 1. Bookings made at the hub or on the hub's own booking page
+    $stmt = $pdo->prepare("
+        SELECT c.court_number, b.booking_date, b.start_time, b.end_time
+        FROM bookings b JOIN courts c ON c.id = b.court_id
+        WHERE b.status IN ('confirmed', 'queued') AND b.booking_date >= ?
+          AND (b.booking_source <> 'online' OR b.cloud_booking_id IS NULL)");
+    $stmt->execute([$today]);
+    $busy = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // 2. Players on a court right now (walk-ins)
+    $sessions = $pdo->query("
+        SELECT c.court_number, s.start_time, s.scheduled_end_time
+        FROM court_sessions s JOIN courts c ON c.id = s.court_id
+        WHERE s.status = 'active'")->fetchAll(PDO::FETCH_ASSOC);
+
+    foreach ($sessions as $session) {
+        $start = new DateTimeImmutable($session['start_time'], $now->getTimezone());
+        $end = new DateTimeImmutable($session['scheduled_end_time'], $now->getTimezone());
+        if ($end < $now) {
+            // Playing overtime, no clear end: keep the court full until the next full hour
+            $end = $now->setTime((int) $now->format('H'), 0)->modify('+1 hour');
+        }
+        $day = max($start->format('Y-m-d'), $today);
+        $from = $start->format('Y-m-d') < $day ? '00:00:00' : $start->format('H:i:s');
+        $to = $end->format('Y-m-d') > $day ? '23:59:59' : $end->format('H:i:s');
+        if ($end->format('Y-m-d') >= $day && $to > $from) {
+            $busy[] = ['court_number' => $session['court_number'], 'booking_date' => $day, 'start_time' => $from, 'end_time' => $to];
+        }
+    }
+
+    return $busy;
+}
+
 function result(string $message = '', ?array $patch = null): array
 {
     return ['message' => $message, 'patch' => $patch];

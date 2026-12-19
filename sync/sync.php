@@ -92,6 +92,18 @@ foreach ($rows as $row) {
     }
 }
 
+// The other direction: tell the cloud which times are busy at the hub
+try {
+    $busy = local_busy($pdo, new DateTimeImmutable('now'));
+    if ($dryRun) {
+        echo '[dry run] ' . count($busy) . " busy time(s) would be uploaded.\n";
+    } else {
+        cloud($config, 'POST', '/rest/v1/rpc/set_busy_times', ['p_rows' => $busy], $token);
+    }
+} catch (Throwable $e) {
+    say('ERROR uploading busy times: ' . $e->getMessage());
+}
+
 if ($dryRun) {
     echo 'Checked ' . count($rows) . " online booking(s). Nothing was changed.\n";
 }
