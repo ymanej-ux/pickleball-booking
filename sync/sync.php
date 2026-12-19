@@ -36,7 +36,7 @@ function say(string $message): void
     file_put_contents(__DIR__ . '/sync.log', $line, FILE_APPEND);
 }
 
-function cloud(array $config, string $method, string $path, ?array $body = null, ?string $token = null): array
+function cloud(array $config, string $method, string $path, ?array $body = null, ?string $token = null): mixed // a list of rows, or a number (set_busy_times)
 {
     $headers = ['apikey: ' . $config['key'], 'Content-Type: application/json', 'Prefer: return=minimal'];
     if ($token) {
