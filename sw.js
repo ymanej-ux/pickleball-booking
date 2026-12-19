@@ -1,7 +1,7 @@
 "use strict";
 // Keeps a copy of the app's own files. Internet first (so customers get the newest page),
 // the saved copy only when there is no internet. Bookings themselves always need internet.
-const CACHE_NAME = "picklebook-v1";
+const CACHE_NAME = "picklebook-v2";
 const FILES = [
   "./", "index.html", "style.css", "config.js", "common.js", "booking.js", "pwa.js",
   "manifest.webmanifest", "icons/favicon.svg", "icons/icon-192.png",
